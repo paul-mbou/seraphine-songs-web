@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Seraphine Thipavi — 19 titres qui édifient, te parlent et te transforment. Écoute et paroles sur Android." />
+  <meta name="theme-color" content="#1a1016" />
+  <link rel="canonical" href="https://seraphine-songs-web.vercel.app/" />
+  <meta property="og:site_name" content="Seraphine Thipavi" />
+  <meta property="og:title" content="Seraphine Thipavi" />
+  <meta property="og:description"
+    content="19 titres qui édifient, te parlent et te transforment." />
+  <meta property="og:image" content="/portrait.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <link rel="icon" href="/logo.webp" type="image/webp" />
+  <link rel="apple-touch-icon" href="/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+  <title>Seraphine Thipavi</title>
+  <script>
+    window.__dl = (function () {
+      var saved = document.cookie.match(/(?:^|; )dl=(apk|play)/);
+      if (saved) document.documentElement.dataset.downloadChannel = saved[1];
+      return fetch("/api/geo")
+        .then(function (res) {
+          if (!res.ok) throw new Error("geo");
+          return res.json();
+        })
+        .then(function (data) {
+          var channel = data && data.channel === "apk" ? "apk" : "play";
+          document.documentElement.dataset.downloadChannel = channel;
+          document.cookie = "dl=" + channel + "; Path=/; Max-Age=604800; SameSite=Lax";
+          return channel;
+        })
+        .catch(function () {
+          if (!document.documentElement.dataset.downloadChannel) {
+            document.documentElement.dataset.downloadChannel = "play";
+          }
+          return document.documentElement.dataset.downloadChannel;
+        });
+    })();
+  </script>
+</head>
+
+<body class="page-lite page-vitrine">
+  <div class="vitrine" id="top">
+    <img class="vitrine-photo" src="/portrait-5k.webp" srcset="/portrait.jpg 934w, /portrait-1868.webp 1868w, /portrait-4k.webp 3736w, /portrait-5k.webp 5120w" sizes="100vw" width="934" height="1024" alt=""
+      data-i18n-alt="heroImageAlt" fetchpriority="high" decoding="async" />
+    <div class="vitrine-veil" aria-hidden="true"></div>
+
+    <header class="vitrine-top">
+      <button type="button" class="vitrine-sound" data-sound aria-pressed="true">
+        <span data-sound-on data-i18n="soundOn">Son</span>
+        <span data-sound-off data-i18n="soundOff" hidden>Silence</span>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fr" class="lang-btn is-active">FR</button>
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+      </div>
+    </header>
+
+    <main class="vitrine-copy">
+      <h1>
+        <span class="vitrine-name">Seraphine</span>
+        <span class="vitrine-surname">Thipavi</span>
+      </h1>
+      <p class="lede vitrine-lede" data-i18n="ledeLite">
+        19 titres qui édifient, te parlent et te transforment.
+      </p>
+      <div class="cta-row vitrine-cta" data-geo-cta>
+        <a class="play-badge"
+          href="https://play.google.com/store/apps/details?id=com.appsindustry.seraphine_songs"
+          rel="noopener noreferrer" aria-label="Get it on Google Play">
+          <img class="play-badge-img" data-play-badge="en" src="/badges/google-play-en.png" width="180"
+            height="70" alt="Get it on Google Play" hidden />
+          <img class="play-badge-img" data-play-badge="fr" src="/badges/google-play-fr.png" width="180"
+            height="70" alt="Disponible sur Google Play" />
+          <span class="apk-download-btn" data-i18n="apkDownloadLabel" hidden>Télécharger l'app</span>
+        </a>
+      </div>
+      <p class="vitrine-more">
+        <a href="/privacy" data-i18n="privacy">Politique de confidentialité</a>
+      </p>
+    </main>
+  </div>
+
+  <audio id="opening-hymn" src="/audio/tu-fais-ma-joie-soft.m4a" loop preload="none"></audio>
+  <script>
+    (function () {
+      var channel = document.documentElement.dataset.downloadChannel;
+      if (channel !== "apk" && channel !== "play") return;
+      var href = channel === "apk"
+        ? "/api/download"
+        : "https://play.google.com/store/apps/details?id=com.appsindustry.seraphine_songs";
+      document.querySelectorAll(".play-badge").forEach(function (anchor) {
+        anchor.setAttribute("href", href);
+      });
+    })();
+  </script>
+  <script src="/script.js" defer></script>
+  <script src="/geo-cta.js" defer></script>
+</body>
+
+</html>

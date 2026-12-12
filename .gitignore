@@ -1,0 +1,19 @@
+.vercel
+.env
+.env.*
+!.env.example
+
+# dependencies / build
+node_modules/
+dist/
+.astro/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / IDE
+.DS_Store
+.idea/
